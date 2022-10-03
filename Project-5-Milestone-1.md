@@ -103,9 +103,11 @@ This function releases all locks that the transaction holds.
 
 ### Deadlock detection
 
-Even if we use conflict serializable schedule, we still need to detect deadlock. This is because we are not running a sigle threaded system. Although we can prevent deadlocks by using one of the two algorithms - `wait-die` or `wound-wait`. This is not what we are trying to implement here.
+~~Even if we use conflict serializable schedule, we still need to detect deadlock. This is because we are not running a sigle threaded system. Although we can prevent deadlocks by using one of the two algorithms - `wait-die` or `wound-wait`. This is not what we are trying to implement here.~~
 
-I maintained a wait-for graph to detect deadlocks. This is implemented as follows:
+~~I maintained a wait-for graph to detect deadlocks. This is implemented as follows:~~
+
+**여기에 있는 deadlock detection 알고리즘은 latch sequence 때문에 제대로 작동하지 않습니다. Project 6 위키 최상단에 있는 latch 순서를 참고해서 작성해야합니다.**
 
 ```cpp
 void update_wait_for_graph(hash_table_entry_t* list, lock_t* lock) {
